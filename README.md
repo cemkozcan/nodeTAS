@@ -36,3 +36,36 @@ cp data_example/logs.json data/logs/logs.json
 ```
 
 Use the same JSON structure when adding records. Keep task and member IDs consistent between the files, and use only the status and priority values listed in `tasks.json`. The API writes changes to `./data`; the example files remain unchanged.
+## Endpoints
+
+Base URL: `http://localhost:3000`. For requests with a JSON body, send the `Content-Type: application/json` header.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/` | Check that the API is running. |
+| `GET` | `/api/team` | List all team members. |
+| `POST` | `/api/team` | Add a member. Body: `{"id": 2, "name": "Jordan Lee", "email": "jordan@example.com"}`. IDs must be unique numbers. |
+| `GET` | `/api/team/:id` | Get a member by ID. |
+| `PUT` | `/api/team/:id` | Update a member's `name` and/or `email`. |
+| `DELETE` | `/api/team/:id` | Delete a member by ID. |
+| `GET` | `/api/tasks` | List tasks; optional filters are described below. |
+| `POST` | `/api/tasks` | Add a task. Body: `{"title": "Review API", "description": "Check the endpoints", "priority": "high"}`. The API assigns the ID and defaults priority to `medium`. |
+| `GET` | `/api/tasks/:id` | Get a task by ID. |
+| `PUT` | `/api/tasks/:id` | Update a task's `title`, `description`, `status`, `priority`, and/or `assignedTo`. |
+| `DELETE` | `/api/tasks/:id` | Delete a task by ID. |
+| `PUT` | `/api/assignments/assign` | Assign a task to a member. Body: `{"memberId": 1, "taskId": 1}`. |
+| `PUT` | `/api/assignments/remove` | Remove a task from a member. Body: `{"memberId": 1, "taskId": 1}`. |
+| `PUT` | `/api/assignments/complete/:id` | Mark a task as complete by task ID. |
+| `PUT` | `/api/assignments/backlog/:id` | Move a task to backlog and remove its member assignments. |
+
+### Task List Filters
+
+Use these optional query parameters with `GET /api/tasks`. Filters can be combined.
+
+| Parameter | Example | Behavior |
+| --- | --- | --- |
+| `search` | `?search=review` | Case-insensitive match in task titles and descriptions. |
+| `status` | `?status=todo` | Match an exact status: `awaiting-assignment`, `todo`, `in_progress`, `done`, or `backlog`. |
+| `priority` | `?priority=high` | Match an exact priority: `low`, `medium`, or `high`. |
+
+For example, `GET http://localhost:3000/api/tasks?search=review&status=todo&priority=high` returns tasks matching all three filters. Use numeric IDs from the existing team and task data for `:id` paths and assignment requests.

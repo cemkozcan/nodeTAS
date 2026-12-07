@@ -106,6 +106,10 @@ router.put("/complete/:id", async (req, res) => {
       member.tasksCompleted.push(task.id);
     }
   });
+  
+  await writeJSONFile(MEMBERS_PATH, members);
+  await writeJSONFile(TASKS_PATH, tasks);
+
   res.status(200).json({ message: "Task marked as completed", task });
 });
 
