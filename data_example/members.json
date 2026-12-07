@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "name": "Taylor Example",
+    "email": "taylor@example.com",
+    "tasksActive": [1],
+    "tasksCompleted": []
+  }
+]

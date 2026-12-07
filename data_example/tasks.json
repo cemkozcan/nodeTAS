@@ -1,0 +1,25 @@
+{
+  "statusList": [
+    "awaiting-assignment",
+    "todo",
+    "in_progress",
+    "done",
+    "backlog"
+  ],
+  "priorityList": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "nextId": 2,
+  "list": [
+    {
+      "id": 1,
+      "title": "Example task",
+      "description": "A sample task record.",
+      "status": "todo",
+      "priority": "medium",
+      "assignedTo": [1]
+    }
+  ]
+}
